@@ -1,14 +1,36 @@
-import express from 'express';
+import {
+  // APIGatewayProxyEvent,
+  APIGatewayProxyResult
+} from 'aws-lambda';
+// import fetch from 'node-fetch';
+// import { uploadFileToS3 } from '@monday-ihyphen-integration/s3-service';
 
-const host = process.env.HOST ?? 'localhost';
-const port = process.env.PORT ? Number(process.env.PORT) : 3000;
+export const handler = async (
+  // event: APIGatewayProxyEvent
+): Promise<APIGatewayProxyResult> => {
+  return { statusCode: 200, body: 'Uploaded successfully' };
+  // try {
+  //   const body = JSON.parse(event.body || '{}');
+  //   const fileUrl = body?.payload?.url; // adjust for Monday.com payload
 
-const app = express();
+  //   if (!fileUrl) {
+  //     return { statusCode: 400, body: 'Missing file URL' };
+  //   }
 
-app.get('/', (req, res) => {
-  res.send({ message: 'Hello API' });
-});
+  //   const res = await fetch(fileUrl);
 
-app.listen(port, host, () => {
-  console.log(`[ ready ] http://${host}:${port}`);
-});
+  //   if (!res.ok) {
+  //     return { statusCode: res.status, body: `Failed to fetch file: ${res.statusText}` };
+  //   }
+
+  //   const arrayBuffer = await res.arrayBuffer();
+  //   const buffer = Buffer.from(arrayBuffer);
+
+  //   await uploadFileToS3(process.env.S3_BUCKET!, `uploads/${Date.now()}.pdf`, buffer);
+
+  //   return { statusCode: 200, body: 'Uploaded successfully' };
+  // } catch (error) {
+  //   console.error(error);
+  //   return { statusCode: 500, body: 'Upload failed' };
+  // }
+}

@@ -4,12 +4,6 @@
   "files": [],
   "references": [
     {
-      "path": "./file-ingestion-api"
-    },
-    {
-      "path": "./monday-client"
-    },
-    {
       "path": "./apps/file-ingestion-api"
     },
     {

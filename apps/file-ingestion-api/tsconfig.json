@@ -4,6 +4,9 @@
   "include": [],
   "references": [
     {
+      "path": "../../libs/s3-service"
+    },
+    {
       "path": "./tsconfig.app.json"
     },
     {

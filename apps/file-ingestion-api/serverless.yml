@@ -1,0 +1,21 @@
+service: file-ingestion-api
+frameworkVersion: '3'
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-southeast-1
+  environment:
+    S3_BUCKET: your-bucket-name
+
+functions:
+  webhook:
+    handler: src/main.handler
+    events:
+      - http:
+          path: webhook
+          method: post
