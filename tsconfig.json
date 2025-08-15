@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./file-ingestion-api"
+    },
+    {
+      "path": "./monday-client"
+    },
+    {
+      "path": "./apps/file-ingestion-api"
+    },
+    {
+      "path": "./libs/monday-client"
+    },
+    {
+      "path": "./libs/s3-service"
+    },
+    {
+      "path": "./libs/shared-types"
+    }
+  ]
+}
